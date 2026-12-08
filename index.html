@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siap Trip · Koper Travel</title>
+<meta name="description" content="Katalog koper travel Siap Trip. Pilih koper, lalu pesan lewat WhatsApp.">
+<style>
+  :root {
+    --ink: #111111;
+    --ink-2: #707072;
+    --line: #e5e5e5;
+    --tile: #f5f5f5;
+    --bg: #ffffff;
+    --accent: #c4361c;
+    --focus: #3d8bff;
+    --radius-pill: 999px;
+    --font: "Helvetica Neue", Helvetica, Arial, "Segoe UI", system-ui, sans-serif;
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  button, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  /* Bar info */
+  .promo { background: var(--tile); text-align: center; font-size: 13px; padding: 10px 16px; }
+  .promo b { font-weight: 600; }
+
+  /* Header */
+  header.top { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); }
+  .top-in { max-width: 1440px; margin: 0 auto; height: 60px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { font-weight: 800; font-size: 22px; letter-spacing: -.04em; text-decoration: none; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--ink); color: #fff; display: grid; place-items: center; }
+  .brand-mark .icon { width: 18px; height: 18px; stroke-width: 2; }
+  nav.links { display: flex; gap: 28px; font-weight: 500; font-size: 16px; }
+  nav.links a { color: var(--ink); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+  nav.links a:hover { border-bottom-color: var(--ink); }
+  .btn-wa-top { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); background: var(--tile); border-radius: var(--radius-pill); padding: 8px 16px; font-weight: 500; font-size: 15px; }
+  .btn-wa-top:hover { background: var(--line); }
+
+  /* Judul katalog */
+  .page { max-width: 1440px; margin: 0 auto; padding: 0 24px; }
+  .head-row { position: sticky; top: 60px; z-index: 10; background: var(--bg); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0 16px; }
+  .head-row h1 { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -.01em; }
+  .head-row h1 span { color: var(--ink); }
+  .tools { display: flex; align-items: center; gap: 24px; font-size: 16px; }
+  .tool-btn { background: none; border: 0; padding: 4px 0; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+  .sort { display: inline-flex; align-items: center; gap: 6px; }
+  .sort select { border: 0; background: none; font-weight: 500; cursor: pointer; padding: 4px 0; }
+
+  /* Layout sidebar + grid */
+  .layout { display: grid; grid-template-columns: 240px 1fr; gap: 32px; padding-bottom: 64px; }
+  .layout.no-filter { grid-template-columns: 0 1fr; gap: 0; }
+  .layout.no-filter .filters { visibility: hidden; overflow: hidden; }
+  .filters { position: sticky; top: 132px; align-self: start; max-height: calc(100vh - 150px); overflow-y: auto; padding-right: 8px; }
+  .fgroup { border-top: 1px solid var(--line); padding: 16px 0 20px; }
+  .fgroup:first-child { border-top: 0; padding-top: 0; }
+  .fgroup h2 { margin: 0 0 12px; font-size: 16px; font-weight: 500; }
+  .check { display: flex; align-items: center; gap: 10px; padding: 5px 0; font-size: 16px; cursor: pointer; }
+  .check input { width: 20px; height: 20px; accent-color: var(--ink); margin: 0; cursor: pointer; }
+  .check small { color: var(--ink-2); font-size: 14px; }
+
+  /* Grid produk */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 12px; }
+  .card { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; display: block; width: 100%; }
+  .card-img { aspect-ratio: 1 / 1; background: var(--tile); overflow: hidden; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .5s var(--ease); }
+  .card:hover .card-img img { transform: scale(1.03); }
+  .card-body { padding: 12px 0 0; }
+  .tag { color: var(--accent); font-weight: 500; font-size: 15px; margin-bottom: 2px; }
+  .card-title { font-weight: 500; font-size: 16px; margin: 0; }
+  .card-sub { color: var(--ink-2); font-size: 16px; margin: 2px 0; }
+  .card-price { font-weight: 500; font-size: 16px; margin-top: 8px; }
+  .empty, .status { grid-column: 1 / -1; padding: 48px 0; color: var(--ink-2); font-size: 16px; }
+  .status b { color: var(--ink); display: block; font-size: 20px; margin-bottom: 4px; font-weight: 500; }
+  .skeleton { aspect-ratio: 1 / 1; background: linear-gradient(90deg, var(--tile) 0, #ececec 50%, var(--tile) 100%); background-size: 200% 100%; animation: shimmer 1.4s infinite linear; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+
+  /* Cara pesan */
+  .how { border-top: 1px solid var(--line); padding: 56px 0 64px; }
+  .how h2 { font-size: clamp(32px, 5vw, 56px); font-weight: 800; letter-spacing: -.04em; line-height: .95; margin: 0 0 32px; text-transform: uppercase; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; list-style: none; padding: 0; margin: 0; }
+  .steps li { background: var(--tile); padding: 28px 24px 32px; }
+  .steps .n { font-size: 14px; color: var(--ink-2); margin-bottom: 28px; display: block; }
+  .steps h3 { margin: 0 0 6px; font-size: 20px; font-weight: 500; }
+  .steps p { margin: 0; color: var(--ink-2); line-height: 1.5; }
+
+  footer { background: var(--ink); color: #fff; }
+  .foot-in { max-width: 1440px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; }
+  .foot-in p { margin: 0; color: #a7a7a7; }
+  .foot-in strong { font-size: 18px; letter-spacing: -.03em; }
+
+  /* Tombol utama */
+  .btn-primary { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background: var(--ink); color: #fff; border: 0; border-radius: var(--radius-pill); padding: 18px 24px; font-size: 16px; font-weight: 500; text-decoration: none; cursor: pointer; transition: transform .12s var(--ease), background .2s; }
+  .btn-primary:hover { background: #3a3a3a; }
+  .btn-primary:active { transform: scale(.97); }
+  .btn-primary[aria-disabled="true"] { background: #cacacb; pointer-events: none; }
+
+  /* Dialog detail */
+  dialog { border: 0; padding: 0; max-width: 1080px; width: calc(100% - 48px); max-height: calc(100vh - 48px); background: var(--bg); color: var(--ink); }
+  dialog::backdrop { background: rgba(17,17,17,.45); }
+  dialog[open] { animation: rise .25s var(--ease); }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  .dlg-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--tile); display: grid; place-items: center; cursor: pointer; }
+  .dlg-close:hover { background: var(--line); }
+  .detail { display: grid; grid-template-columns: 1.15fr 1fr; }
+  .gallery { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 24px; }
+  .thumbs { display: flex; flex-direction: column; gap: 8px; }
+  .thumbs button { width: 64px; aspect-ratio: 1 / 1; border: 0; padding: 0; background: var(--tile); cursor: pointer; overflow: hidden; border-radius: 6px; opacity: .55; }
+  .thumbs button[aria-current="true"] { opacity: 1; outline: 2px solid var(--ink); outline-offset: 1px; }
+  .thumbs img { width: 100%; height: 100%; object-fit: cover; }
+  .main-img { aspect-ratio: 1 / 1; background: var(--tile); overflow: hidden; border-radius: 8px; }
+  .main-img img { width: 100%; height: 100%; object-fit: cover; }
+  .gallery.single { grid-template-columns: 1fr; }
+  .gallery.single .thumbs { display: none; }
+  .info { padding: 48px 32px 32px 8px; display: flex; flex-direction: column; }
+  .info .tag { margin-bottom: 4px; }
+  .info h2 { margin: 0; font-size: 28px; font-weight: 500; letter-spacing: -.01em; }
+  .info .card-sub { margin-top: 4px; }
+  .info .price { font-size: 20px; font-weight: 500; margin: 20px 0 28px; }
+  .sizes-head { display: flex; justify-content: space-between; font-weight: 500; margin-bottom: 12px; }
+  .sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 28px; }
+  .size { border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 14px 8px; cursor: pointer; font-size: 16px; text-align: center; }
+  .size small { display: block; color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+  .size:hover { border-color: var(--ink); }
+  .size[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .note { color: var(--ink-2); font-size: 14px; line-height: 1.5; margin: 16px 0 0; }
+  .facts { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 16px; font-size: 15px; }
+  .facts div { display: flex; justify-content: space-between; padding: 6px 0; }
+  .facts dt { color: var(--ink-2); }
+  .facts dd { margin: 0; font-weight: 500; }
+
+  /* Filter mobile */
+  .sheet-actions { display: none; }
+
+  /* WA mengambang */
+  .fab { position: fixed; right: 16px; bottom: 16px; z-index: 30; display: none; align-items: center; gap: 8px; background: var(--ink); color: #fff; text-decoration: none; border-radius: var(--radius-pill); padding: 14px 18px; font-weight: 500; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 960px) {
+    nav.links { display: none; }
+    .layout, .layout.no-filter { grid-template-columns: 1fr; gap: 0; }
+    .filters { display: none; }
+    .filters.open { display: block; position: fixed; inset: 0; z-index: 40; max-height: none; height: 100%; align-self: stretch; background: var(--bg); padding: 72px 24px 120px; overflow-y: auto; visibility: visible; }
+    .filters.open .sheet-actions { display: flex; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; padding: 16px 24px; background: var(--bg); border-top: 1px solid var(--line); }
+    .sheet-title { position: fixed; top: 0; left: 0; right: 0; height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; background: var(--bg); font-size: 20px; font-weight: 500; }
+    .btn-ghost { flex: 1; border: 1px solid var(--line); background: var(--bg); border-radius: var(--radius-pill); padding: 16px; font-weight: 500; cursor: pointer; }
+    .sheet-actions .btn-primary { flex: 1; padding: 16px; }
+    .detail { grid-template-columns: 1fr; }
+    .gallery { padding: 0; grid-template-columns: 1fr; }
+    .gallery .thumbs { flex-direction: row; order: 2; padding: 0 16px; overflow-x: auto; }
+    .main-img { border-radius: 0; }
+    .info { padding: 24px 20px 32px; }
+    .steps { grid-template-columns: 1fr; }
+    .fab { display: inline-flex; }
+    .btn-wa-top span { display: none; }
+  }
+  @media (min-width: 961px) { .sheet-title { display: none; } }
+  @media (max-width: 600px) {
+    .top-in, .page { padding-left: 16px; padding-right: 16px; }
+    .head-row { flex-wrap: wrap; padding: 16px 0 12px; }
+    .head-row h1 { font-size: 20px; }
+    .tools { width: 100%; justify-content: space-between; }
+    .grid { gap: 24px 8px; }
+    .card-title, .card-sub, .card-price, .tag { font-size: 14px; }
+    dialog { width: 100%; max-width: none; max-height: 100vh; height: 100%; margin: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 13.5 3 11l1.5-1.5 7 1 4-4.5a2 2 0 0 1 3 3l-4.5 4 1 7L13.5 21l-2.5-7.5"/><path d="m6 18-2 2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12Z"/><path d="M9 10.5h6M9 13.5h4"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+
+<div class="promo"><b>Pesan lewat WhatsApp.</b> Stok kami cek dulu sebelum kamu bayar.</div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#"><span class="brand-mark"><svg class="icon"><use href="#i-plane"/></svg></span>Siap Trip</a>
+    <nav class="links" aria-label="Menu utama">
+      <a href="#katalog">Koper</a>
+      <a href="#cara-pesan">Cara pesan</a>
+    </nav>
+    <a class="btn-wa-top" id="waTop" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg><span>Chat WhatsApp</span></a>
+  </div>
+</header>
+
+<main class="page" id="katalog">
+  <div class="head-row">
+    <h1>Koper Travel <span id="count"></span></h1>
+    <div class="tools">
+      <button class="tool-btn" id="toggleFilter" aria-expanded="true" aria-controls="filters"><span id="toggleLabel">Sembunyikan filter</span><svg class="icon"><use href="#i-filter"/></svg></button>
+      <label class="sort">Urutkan:
+        <select id="sort" aria-label="Urutkan produk">
+          <option value="size">Ukuran</option>
+          <option value="low">Harga termurah</option>
+          <option value="high">Harga termahal</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="layout" id="layout">
+    <aside class="filters" id="filters" aria-label="Filter">
+      <div class="sheet-title">Filter <button class="dlg-close" id="closeSheet" aria-label="Tutup filter" style="position:static"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <div id="filterGroups"></div>
+      <div class="sheet-actions">
+        <button class="btn-ghost" id="resetFilter">Hapus filter</button>
+        <button class="btn-primary" id="applySheet">Lihat hasil</button>
+      </div>
+    </aside>
+
+    <section aria-live="polite">
+      <div class="grid" id="grid">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="how" id="cara-pesan">
+    <h2>Cara pesan</h2>
+    <ol class="steps">
+      <li><span class="n">01</span><h3>Pilih koper</h3><p>Buka koper yang kamu suka, lalu pilih ukurannya.</p></li>
+      <li><span class="n">02</span><h3>Klik pesan</h3><p>WhatsApp terbuka dengan pesan berisi kode dan ukuran koper. Tinggal kirim.</p></li>
+      <li><span class="n">03</span><h3>Bayar setelah stok pasti</h3><p>Kami cek stok dulu. Setelah pasti ada, baru kamu transfer atau bayar tunai saat koper diserahkan.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <strong>Siap Trip</strong>
+    <p>Koper travel. Pemesanan lewat WhatsApp.</p>
+  </div>
+</footer>
+
+<a class="fab" id="waFab" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>Chat</a>
+
+<dialog id="detail" aria-labelledby="dTitle">
+  <button class="dlg-close" id="closeDetail" aria-label="Tutup"><svg class="icon"><use href="#i-close"/></svg></button>
+  <div class="detail">
+    <div class="gallery" id="gallery">
+      <div class="thumbs" id="thumbs"></div>
+      <div class="main-img"><img id="mainImg" alt=""></div>
+    </div>
+    <div class="info">
+      <div class="tag" id="dTag"></div>
+      <h2 id="dTitle"></h2>
+      <div class="card-sub" id="dSub"></div>
+      <div class="price" id="dPrice"></div>
+      <div class="sizes-head"><span>Pilih ukuran</span></div>
+      <div class="sizes" id="dSizes"></div>
+      <a class="btn-primary" id="dOrder" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>Pesan via WhatsApp</a>
+      <p class="note">Stok kami cek dulu lewat WhatsApp. Kamu bayar setelah stok pasti ada.</p>
+      <dl class="facts" id="dFacts"></dl>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script>
+/* ===== PENGATURAN (boleh diubah) ===== */
+const NOMOR_WA = "6285649817177";          // format 62..., tanpa +, tanpa spasi
+const FILE_HARGA = "Harga_Jual_Koper_harga_baru.xlsx";
+const FOTO_TAMBAHAN = { K22: ["K23", "K24", "K25"] };  // foto lama dengan nama kode lain
+const MAKS_FOTO = 8;   // galeri otomatis: K33.jpg, K33-2.jpg, K33-3.jpg, ... sampai K33-8.jpg
+/* ===================================== */
+
+const rupiah = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+const inch = s => parseInt(String(s).replace(/[^\d]/g, ""), 10) || 0;
+const $ = id => document.getElementById(id);
+
+const waLink = text => {
+  const base = NOMOR_WA ? `https://wa.me/${NOMOR_WA}` : "https://wa.me/";
+  return `${base}?text=${encodeURIComponent(text)}`;
+};
+
+let products = [];
+const state = { sizes: new Set(), prices: new Set(), brands: new Set(), colors: new Set(), sort: "size" };
+
+const PRICE_BANDS = [
+  { id: "a", label: "Di bawah Rp250.000", test: p => p < 250000 },
+  { id: "b", label: "Rp250.000 – Rp400.000", test: p => p >= 250000 && p <= 400000 },
+  { id: "c", label: "Di atas Rp400.000", test: p => p > 400000 },
+];
+
+function categoryOf(minInch) {
+  if (minInch <= 18) return "Koper kabin";
+  if (minInch <= 20) return "Koper kabin & bagasi";
+  return "Koper bagasi";
+}
+
+async function loadData() {
+  const res = await fetch(FILE_HARGA + "?v=" + Date.now());
+  if (!res.ok) throw new Error("file");
+  const wb = XLSX.read(await res.arrayBuffer(), { type: "array" });
+  const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: "" });
+
+  const hIdx = rows.findIndex(r => r.some(c => /kode/i.test(String(c))));
+  if (hIdx < 0) throw new Error("header");
+  const head = rows[hIdx].map(c => String(c).trim().toLowerCase());
+  const col = re => head.findIndex(h => re.test(h));
+  const cKode = col(/kode/), cUk = col(/ukuran/), cHarga = col(/harga/), cMerek = col(/merek|merk|brand/), cWarna = col(/warna/);
+
+  const map = new Map();
+  let last = null;
+  for (const r of rows.slice(hIdx + 1)) {
+    const kode = String(r[cKode] || "").trim().toUpperCase();
+    if (kode) {
+      last = map.get(kode) || { kode, merek: "", warna: "", sizes: [] };
+      map.set(kode, last);
+    }
+    if (!last) continue;
+    if (cMerek >= 0 && String(r[cMerek]).trim()) last.merek = String(r[cMerek]).trim();
+    if (cWarna >= 0 && String(r[cWarna]).trim()) last.warna = String(r[cWarna]).trim();
+    const uk = String(r[cUk] || "").trim();
+    const harga = Number(String(r[cHarga]).replace(/[^\d]/g, ""));
+    if (uk && harga) last.sizes.push({ ukuran: uk, inch: inch(uk), harga });
+  }
+
+  return [...map.values()].filter(p => p.sizes.length).map(p => {
+    p.sizes.sort((a, b) => a.inch - b.inch);
+    p.min = Math.min(...p.sizes.map(s => s.harga));
+    p.minInch = p.sizes[0].inch;
+    p.fotos = [p.kode, ...(FOTO_TAMBAHAN[p.kode] || [])].map(k => `foto/${k}.jpg`);
+    p.nama = p.merek ? `${p.merek} ${p.kode}` : `Koper ${p.kode}`;
+    return p;
+  });
+}
+
+function subOf(p) {
+  const uk = p.sizes.map(s => s.inch).join(" · ") + " inch";
+  return p.warna ? `${p.warna} · ${uk}` : uk;
+}
+function priceOf(p) {
+  return p.sizes.length > 1 ? `Mulai ${rupiah(p.min)}` : rupiah(p.min);
+}
+
+function buildFilters() {
+  const sizes = [...new Set(products.flatMap(p => p.sizes.map(s => s.inch)))].sort((a, b) => a - b);
+  const brands = [...new Set(products.map(p => p.merek).filter(Boolean))].sort();
+  const colors = [...new Set(products.map(p => p.warna).filter(Boolean))].sort();
+  const count = (fn) => products.filter(fn).length;
+
+  const group = (title, key, items) => `
+    <div class="fgroup"><h2>${title}</h2>
+      ${items.map(it => `<label class="check"><input type="checkbox" data-key="${key}" value="${it.value}"> ${it.label} <small>(${it.n})</small></label>`).join("")}
+    </div>`;
+
+  let html = group("Ukuran", "sizes", sizes.map(s => ({ value: s, label: `${s} inch`, n: count(p => p.sizes.some(x => x.inch === s)) })));
+  html += group("Harga", "prices", PRICE_BANDS.map(b => ({ value: b.id, label: b.label, n: count(p => p.sizes.some(x => b.test(x.harga))) })));
+  if (brands.length) html += group("Merek", "brands", brands.map(b => ({ value: b, label: b, n: count(p => p.merek === b) })));
+  if (colors.length) html += group("Warna", "colors", colors.map(c => ({ value: c, label: c, n: count(p => p.warna === c) })));
+  $("filterGroups").innerHTML = html;
+
+  $("filterGroups").addEventListener("change", e => {
+    const el = e.target; if (!el.dataset.key) return;
+    const set = state[el.dataset.key];
+    const v = el.dataset.key === "sizes" ? Number(el.value) : el.value;
+    el.checked ? set.add(v) : set.delete(v);
+    render();
+  });
+}
+
+function matches(p) {
+  const sizes = p.sizes.filter(s =>
+    (!state.sizes.size || state.sizes.has(s.inch)) &&
+    (!state.prices.size || PRICE_BANDS.some(b => state.prices.has(b.id) && b.test(s.harga))));
+  if (!sizes.length) return false;
+  if (state.brands.size && !state.brands.has(p.merek)) return false;
+  if (state.colors.size && !state.colors.has(p.warna)) return false;
+  return true;
+}
+
+function render() {
+  let list = products.filter(matches);
+  if (state.sort === "low") list.sort((a, b) => a.min - b.min);
+  else if (state.sort === "high") list.sort((a, b) => b.min - a.min);
+  else list.sort((a, b) => a.minInch - b.minInch || a.min - b.min || a.kode.localeCompare(b.kode));
+
+  $("count").textContent = `(${list.length})`;
+  $("grid").innerHTML = list.length ? list.map(p => `
+    <button class="card" data-kode="${p.kode}" aria-label="${p.nama}, ${priceOf(p)}">
+      <div class="card-img"><img src="${p.fotos[0]}" alt="${p.nama}" loading="lazy"></div>
+      <div class="card-body">
+        ${p.minInch <= 18 ? '<div class="tag">Pas untuk kabin</div>' : (p.fotos.length > 1 ? `<div class="tag">${p.fotos.length} foto</div>` : "")}
+        <p class="card-title">${p.nama}</p>
+        <p class="card-sub">${categoryOf(p.minInch)}</p>
+        <p class="card-sub">${subOf(p)}</p>
+        <div class="card-price">${priceOf(p)}</div>
+      </div>
+    </button>`).join("")
+    : `<div class="empty">Tidak ada koper yang cocok dengan filter ini. Coba hapus beberapa filter.</div>`;
+}
+
+/* Detail */
+let current = null, chosen = null;
+function openDetail(kode) {
+  current = products.find(p => p.kode === kode);
+  if (!current) return;
+  chosen = current.sizes.length === 1 ? current.sizes[0] : null;
+
+  $("dTag").textContent = current.minInch <= 18 ? "Pas untuk kabin" : categoryOf(current.minInch);
+  $("dTitle").textContent = current.nama;
+  $("dSub").textContent = subOf(current);
+  renderThumbs();
+  showImg(0);
+  const p = current;
+  findExtraPhotos(p).then(added => { if (added && current === p) renderThumbs(); });
+
+  $("dSizes").innerHTML = current.sizes.map((s, i) =>
+    `<button class="size" data-i="${i}" aria-pressed="${chosen === s}">${s.inch} inch<small>${rupiah(s.harga)}</small></button>`).join("");
+
+  const facts = [["Kode", current.kode], current.merek && ["Merek", current.merek], current.warna && ["Warna", current.warna],
+    ["Ukuran tersedia", current.sizes.map(s => s.inch + " inch").join(", ")]].filter(Boolean);
+  $("dFacts").innerHTML = facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+
+  updateOrder();
+  $("detail").showModal();
+}
+function renderThumbs() {
+  const shown = Math.max(0, [...$("thumbs").children].findIndex(b => b.getAttribute("aria-current") === "true"));
+  $("gallery").classList.toggle("single", current.fotos.length < 2);
+  $("thumbs").innerHTML = current.fotos.map((f, i) =>
+    `<button data-i="${i}" aria-label="Foto ${i + 1}" aria-current="${i === shown}"><img src="${f}" alt=""></button>`).join("");
+}
+const imgExists = src => new Promise(ok => { const im = new Image(); im.onload = () => ok(true); im.onerror = () => ok(false); im.src = src; });
+async function findExtraPhotos(p) {
+  if (p.checked) return false;
+  p.checked = true;
+  let added = false;
+  for (let n = 2; n <= MAKS_FOTO; n++) {
+    const src = `foto/${p.kode}-${n}.jpg`;
+    if (!(await imgExists(src))) break;
+    p.fotos.push(src); added = true;
+  }
+  return added;
+}
+function showImg(i) {
+  $("mainImg").src = current.fotos[i];
+  $("mainImg").alt = `${current.nama}, foto ${i + 1}`;
+  [...$("thumbs").children].forEach((b, j) => b.setAttribute("aria-current", j === i));
+}
+function updateOrder() {
+  const btn = $("dOrder");
+  if (chosen) {
+    $("dPrice").textContent = rupiah(chosen.harga);
+    btn.href = waLink(`Halo Siap Trip, saya mau pesan ${current.kode} ukuran ${chosen.inch} inch (${rupiah(chosen.harga)}). Apakah stoknya ada?`);
+    btn.removeAttribute("aria-disabled");
+    btn.lastChild.textContent = "Pesan via WhatsApp";
+  } else {
+    $("dPrice").textContent = priceOf(current);
+    btn.setAttribute("aria-disabled", "true");
+    btn.lastChild.textContent = "Pilih ukuran dulu";
+  }
+  [...$("dSizes").children].forEach((b, i) => b.setAttribute("aria-pressed", current.sizes[i] === chosen));
+}
+
+/* Event */
+$("grid").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openDetail(c.dataset.kode); });
+$("thumbs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showImg(Number(b.dataset.i)); });
+$("dSizes").addEventListener("click", e => { const b = e.target.closest(".size"); if (b) { chosen = current.sizes[Number(b.dataset.i)]; updateOrder(); } });
+$("closeDetail").addEventListener("click", () => $("detail").close());
+$("detail").addEventListener("click", e => { if (e.target === $("detail")) $("detail").close(); });
+$("sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
+
+const mobile = () => matchMedia("(max-width: 960px)").matches;
+$("toggleFilter").addEventListener("click", () => {
+  if (mobile()) { $("filters").classList.add("open"); document.body.style.overflow = "hidden"; return; }
+  const hidden = $("layout").classList.toggle("no-filter");
+  $("toggleLabel").textContent = hidden ? "Tampilkan filter" : "Sembunyikan filter";
+  $("toggleFilter").setAttribute("aria-expanded", String(!hidden));
+});
+const closeSheet = () => { $("filters").classList.remove("open"); document.body.style.overflow = ""; };
+$("closeSheet").addEventListener("click", closeSheet);
+$("applySheet").addEventListener("click", closeSheet);
+$("resetFilter").addEventListener("click", () => {
+  ["sizes", "prices", "brands", "colors"].forEach(k => state[k].clear());
+  document.querySelectorAll("#filterGroups input").forEach(i => i.checked = false);
+  render();
+});
+function syncToggleLabel() { if (mobile()) $("toggleLabel").textContent = "Filter"; else $("toggleLabel").textContent = $("layout").classList.contains("no-filter") ? "Tampilkan filter" : "Sembunyikan filter"; }
+addEventListener("resize", syncToggleLabel); syncToggleLabel();
+
+const generalWa = waLink("Halo Siap Trip, saya mau tanya soal koper.");
+$("waTop").href = generalWa; $("waFab").href = generalWa;
+
+(async () => {
+  try {
+    if (typeof XLSX === "undefined") throw new Error("lib");
+    products = await loadData();
+    buildFilters();
+    render();
+  } catch (err) {
+    const why = err.message === "lib" ? "Pembaca Excel gagal dimuat. Cek koneksi internet, lalu muat ulang halaman."
+      : err.message === "header" ? "Kolom KODE tidak ditemukan di file Excel. Cek judul kolom di file harga."
+      : "File harga tidak ditemukan. Pastikan file Excel sudah di-upload dengan nama yang sama.";
+    $("grid").innerHTML = `<div class="status"><b>Daftar koper gagal dimuat</b>${why}</div>`;
+    $("count").textContent = "";
+  }
+})();
+</script>
+</body>
+</html>
