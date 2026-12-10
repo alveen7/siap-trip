@@ -268,11 +268,11 @@
   </div>
 </dialog>
 
-<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
 <script>
 /* ===== PENGATURAN (boleh diubah) ===== */
 const NOMOR_WA = "6285649817177";          // format 62..., tanpa +, tanpa spasi
-const FILE_HARGA = "Harga_Jual_Koper_harga_baru.xlsx";
+const FILE_HARGA = "Harga_Jual_Koper.csv";
 const FOTO_TAMBAHAN = { K22: ["K23", "K24", "K25"] };  // foto lama dengan nama kode lain
 const MAKS_FOTO = 8;   // galeri otomatis: K33.jpg, K33-2.jpg, K33-3.jpg, ... sampai K33-8.jpg
 /* ===================================== */
@@ -504,8 +504,8 @@ $("waTop").href = generalWa; $("waFab").href = generalWa;
     render();
   } catch (err) {
     const why = err.message === "lib" ? "Pembaca Excel gagal dimuat. Cek koneksi internet, lalu muat ulang halaman."
-      : err.message === "header" ? "Kolom KODE tidak ditemukan di file Excel. Cek judul kolom di file harga."
-      : "File harga tidak ditemukan. Pastikan file Excel sudah di-upload dengan nama yang sama.";
+      : err.message === "header" ? "Kolom KODE tidak ditemukan di file harga. Cek baris judul di Harga_Jual_Koper.csv."
+      : "File harga tidak ditemukan. Pastikan Harga_Jual_Koper.csv sudah di-upload.";
     $("grid").innerHTML = `<div class="status"><b>Daftar koper gagal dimuat</b>${why}</div>`;
     $("count").textContent = "";
   }
