@@ -75,6 +75,9 @@
   .card-title { font-weight: 500; font-size: 16px; margin: 0; }
   .card-sub { color: var(--ink-2); font-size: 16px; margin: 2px 0; }
   .card-price { font-weight: 500; font-size: 16px; margin-top: 8px; }
+  .tag.muted { color: var(--ink-2); }
+  .card.habis .card-img img { opacity: .45; filter: grayscale(1); }
+  .card.habis .card-price { color: var(--ink-2); }
   .empty, .status { grid-column: 1 / -1; padding: 48px 0; color: var(--ink-2); font-size: 16px; }
   .status b { color: var(--ink); display: block; font-size: 20px; margin-bottom: 4px; font-weight: 500; }
   .skeleton { aspect-ratio: 1 / 1; background: linear-gradient(90deg, var(--tile) 0, #ececec 50%, var(--tile) 100%); background-size: 200% 100%; animation: shimmer 1.4s infinite linear; }
@@ -126,6 +129,9 @@
   .sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 28px; }
   .size { border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 14px 8px; cursor: pointer; font-size: 16px; text-align: center; }
   .size small { display: block; color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+  .size em { display: block; font-style: normal; font-size: 12px; margin-top: 2px; color: var(--accent); }
+  .size.habis { color: var(--ink-2); background: var(--tile); }
+  .size.habis em { color: var(--ink-2); }
   .size:hover { border-color: var(--ink); }
   .size[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
   .note { color: var(--ink-2); font-size: 14px; line-height: 1.5; margin: 16px 0 0; }
@@ -275,10 +281,21 @@ const NOMOR_WA = "6285649817177";          // format 62..., tanpa +, tanpa spasi
 const FILE_HARGA = "Harga_Jual_Koper.csv";
 const FOTO_TAMBAHAN = { K22: ["K23", "K24", "K25"] };  // foto lama dengan nama kode lain
 const MAKS_FOTO = 8;   // galeri otomatis: K33.jpg, K33-2.jpg, K33-3.jpg, ... sampai K33-8.jpg
+// Kolom STATUS di CSV: kosong/Ready, "Sisa 1", "Habis", atau "PO". Isi di baris kode = berlaku untuk semua ukuran,
+// kecuali baris ukuran itu punya STATUS sendiri.
 /* ===================================== */
 
 const rupiah = n => "Rp" + Math.round(n).toLocaleString("id-ID");
 const inch = s => parseInt(String(s).replace(/[^\d]/g, ""), 10) || 0;
+const normStatus = s => {
+  const t = String(s || "").trim().toLowerCase();
+  if (!t) return "";
+  if (/habis|kosong|sold/.test(t)) return "habis";
+  if (/sisa|tinggal/.test(t)) return "sisa";
+  if (/^po$|pre.?order|inden/.test(t)) return "po";
+  return "ready";
+};
+const STATUS_TEKS = { habis: "Habis, bisa PO", sisa: "Sisa 1", po: "Pre-order" };
 const $ = id => document.getElementById(id);
 
 const waLink = text => {
@@ -311,22 +328,24 @@ async function loadData() {
   if (hIdx < 0) throw new Error("header");
   const head = rows[hIdx].map(c => String(c).trim().toLowerCase());
   const col = re => head.findIndex(h => re.test(h));
-  const cKode = col(/kode/), cUk = col(/ukuran/), cHarga = col(/harga/), cMerek = col(/merek|merk|brand/), cWarna = col(/warna/);
+  const cKode = col(/kode/), cUk = col(/ukuran/), cHarga = col(/harga/), cMerek = col(/merek|merk|brand/), cWarna = col(/warna/), cStatus = col(/status|stok/);
 
   const map = new Map();
   let last = null;
   for (const r of rows.slice(hIdx + 1)) {
     const kode = String(r[cKode] || "").trim().toUpperCase();
     if (kode) {
-      last = map.get(kode) || { kode, merek: "", warna: "", sizes: [] };
+      last = map.get(kode) || { kode, merek: "", warna: "", sizes: [], baseStatus: "" };
       map.set(kode, last);
+      if (cStatus >= 0) last.baseStatus = normStatus(r[cStatus]);
     }
     if (!last) continue;
+    const st = (cStatus >= 0 && normStatus(r[cStatus])) || last.baseStatus || "ready";
     if (cMerek >= 0 && String(r[cMerek]).trim()) last.merek = String(r[cMerek]).trim();
     if (cWarna >= 0 && String(r[cWarna]).trim()) last.warna = String(r[cWarna]).trim();
     const uk = String(r[cUk] || "").trim();
     const harga = Number(String(r[cHarga]).replace(/[^\d]/g, ""));
-    if (uk && harga) last.sizes.push({ ukuran: uk, inch: inch(uk), harga });
+    if (uk && harga) last.sizes.push({ ukuran: uk, inch: inch(uk), harga, status: st });
   }
 
   return [...map.values()].filter(p => p.sizes.length).map(p => {
@@ -335,6 +354,9 @@ async function loadData() {
     p.minInch = p.sizes[0].inch;
     p.fotos = [p.kode, ...(FOTO_TAMBAHAN[p.kode] || [])].map(k => `foto/${k}.jpg`);
     p.nama = p.merek ? `${p.merek} ${p.kode}` : `Koper ${p.kode}`;
+    const sts = p.sizes.map(s => s.status);
+    p.status = sts.every(s => s === "habis") ? "habis" : sts.every(s => s === "po") ? "po"
+      : sts.includes("sisa") ? "sisa" : sts.includes("habis") ? "sebagian" : "ready";
     return p;
   });
 }
@@ -345,6 +367,16 @@ function subOf(p) {
 }
 function priceOf(p) {
   return p.sizes.length > 1 ? `Mulai ${rupiah(p.min)}` : rupiah(p.min);
+}
+
+function tagOf(p) {
+  if (p.status === "sebagian") return "Ukuran " + p.sizes.filter(s => s.status === "habis").map(s => s.inch).join(" & ") + " inch habis";
+  return STATUS_TEKS[p.status] || "";
+}
+function cardTag(p) {
+  const t = tagOf(p);
+  if (t) return `<div class="tag${p.status === "habis" || p.status === "sebagian" ? " muted" : ""}">${t}</div>`;
+  return p.minInch <= 18 ? '<div class="tag">Pas untuk kabin</div>' : (p.fotos.length > 1 ? `<div class="tag">${p.fotos.length} foto</div>` : "");
 }
 
 function buildFilters() {
@@ -388,13 +420,14 @@ function render() {
   if (state.sort === "low") list.sort((a, b) => a.min - b.min);
   else if (state.sort === "high") list.sort((a, b) => b.min - a.min);
   else list.sort((a, b) => a.minInch - b.minInch || a.min - b.min || a.kode.localeCompare(b.kode));
+  list.sort((a, b) => (a.status === "habis") - (b.status === "habis"));  // yang habis selalu di bawah
 
   $("count").textContent = `(${list.length})`;
   $("grid").innerHTML = list.length ? list.map(p => `
-    <button class="card" data-kode="${p.kode}" aria-label="${p.nama}, ${priceOf(p)}">
+    <button class="card${p.status === "habis" ? " habis" : ""}" data-kode="${p.kode}" aria-label="${p.nama}, ${priceOf(p)}${tagOf(p) ? ", " + tagOf(p) : ""}">
       <div class="card-img"><img src="${p.fotos[0]}" alt="${p.nama}" loading="lazy"></div>
       <div class="card-body">
-        ${p.minInch <= 18 ? '<div class="tag">Pas untuk kabin</div>' : (p.fotos.length > 1 ? `<div class="tag">${p.fotos.length} foto</div>` : "")}
+        ${cardTag(p)}
         <p class="card-title">${p.nama}</p>
         <p class="card-sub">${categoryOf(p.minInch)}</p>
         <p class="card-sub">${subOf(p)}</p>
@@ -411,7 +444,8 @@ function openDetail(kode) {
   if (!current) return;
   chosen = current.sizes.length === 1 ? current.sizes[0] : null;
 
-  $("dTag").textContent = current.minInch <= 18 ? "Pas untuk kabin" : categoryOf(current.minInch);
+  $("dTag").textContent = tagOf(current) || (current.minInch <= 18 ? "Pas untuk kabin" : categoryOf(current.minInch));
+  $("dTag").classList.toggle("muted", current.status === "habis" || current.status === "sebagian");
   $("dTitle").textContent = current.nama;
   $("dSub").textContent = subOf(current);
   renderThumbs();
@@ -420,7 +454,7 @@ function openDetail(kode) {
   findExtraPhotos(p).then(added => { if (added && current === p) renderThumbs(); });
 
   $("dSizes").innerHTML = current.sizes.map((s, i) =>
-    `<button class="size" data-i="${i}" aria-pressed="${chosen === s}">${s.inch} inch<small>${rupiah(s.harga)}</small></button>`).join("");
+    `<button class="size${s.status === "habis" ? " habis" : ""}" data-i="${i}" aria-pressed="${chosen === s}">${s.inch} inch<small>${rupiah(s.harga)}</small>${STATUS_TEKS[s.status] ? `<em>${s.status === "habis" ? "Habis, PO" : STATUS_TEKS[s.status]}</em>` : ""}</button>`).join("");
 
   const facts = [["Kode", current.kode], current.merek && ["Merek", current.merek], current.warna && ["Warna", current.warna],
     ["Ukuran tersedia", current.sizes.map(s => s.inch + " inch").join(", ")]].filter(Boolean);
@@ -462,9 +496,12 @@ function updateOrder() {
   const btn = $("dOrder");
   if (chosen) {
     $("dPrice").textContent = rupiah(chosen.harga);
-    btn.href = waLink(`Halo Siap Trip, saya mau pesan ${current.kode} ukuran ${chosen.inch} inch (${rupiah(chosen.harga)}). Apakah stoknya ada?`);
+    const po = chosen.status === "habis" || chosen.status === "po";
+    btn.href = waLink(po
+      ? `Halo Siap Trip, saya mau pre-order ${current.kode} ukuran ${chosen.inch} inch (${rupiah(chosen.harga)}). Kira-kira kapan bisa ready?`
+      : `Halo Siap Trip, saya mau pesan ${current.kode} ukuran ${chosen.inch} inch (${rupiah(chosen.harga)}). Apakah stoknya ada?`);
     btn.removeAttribute("aria-disabled");
-    btn.lastChild.textContent = "Pesan via WhatsApp";
+    btn.lastChild.textContent = po ? "Pre-order via WhatsApp" : "Pesan via WhatsApp";
   } else {
     $("dPrice").textContent = priceOf(current);
     btn.setAttribute("aria-disabled", "true");
