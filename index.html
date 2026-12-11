@@ -350,7 +350,8 @@ async function loadData() {
 
   return [...map.values()].filter(p => p.sizes.length).map(p => {
     p.sizes.sort((a, b) => a.inch - b.inch);
-    p.min = Math.min(...p.sizes.map(s => s.harga));
+    const ada = p.sizes.filter(s => s.status !== "habis");
+    p.min = Math.min(...(ada.length ? ada : p.sizes).map(s => s.harga));  // "Mulai" dari ukuran yang masih ada
     p.minInch = p.sizes[0].inch;
     p.fotos = [p.kode, ...(FOTO_TAMBAHAN[p.kode] || [])].map(k => `foto/${k}.jpg`);
     p.nama = p.merek ? `${p.merek} ${p.kode}` : `Koper ${p.kode}`;
