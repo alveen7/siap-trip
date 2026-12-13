@@ -3,16 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Siap Trip · Koper Travel</title>
-<meta name="description" content="Katalog koper travel Siap Trip. Pilih koper, lalu pesan lewat WhatsApp.">
-<meta property="og:title" content="Siap Trip · Koper Travel">
-<meta property="og:description" content="Katalog koper travel Siap Trip. Pilih koper, lalu pesan lewat WhatsApp.">
+<title>Koper Kabin dan Bagasi 18 sampai 28 inch | Siap Trip</title>
+<meta name="description" content="Katalog koper kabin 18 dan 20 inch serta koper bagasi 24 dan 28 inch, mulai Rp220.000. Pilih ukuran, pesan lewat WhatsApp, bayar setelah stok pasti.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://alvinjauhar.com/siap-trip/">
+<meta property="og:title" content="Koper Kabin dan Bagasi 18 sampai 28 inch | Siap Trip">
+<meta property="og:description" content="Katalog koper kabin 18 dan 20 inch serta koper bagasi 24 dan 28 inch, mulai Rp220.000. Pilih ukuran, pesan lewat WhatsApp, bayar setelah stok pasti.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alvinjauhar.com/siap-trip/">
 <meta property="og:image" content="https://alvinjauhar.com/siap-trip/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"OnlineStore","@id":"https://alvinjauhar.com/siap-trip/#toko","name":"Siap Trip","url":"https://alvinjauhar.com/siap-trip/","logo":"https://alvinjauhar.com/siap-trip/logo-512.png","image":"https://alvinjauhar.com/siap-trip/og.jpg","description":"Katalog koper kabin dan bagasi ukuran 18, 20, 24, dan 28 inch. Pesan lewat WhatsApp, bayar setelah stok pasti.","contactPoint":{"@type":"ContactPoint","contactType":"customer service","availableLanguage":"id","url":"https://wa.me/6285649817177?text=Halo%20Siap%20Trip%2C%20saya%20mau%20tanya%20soal%20koper."}},
+{"@type":"CollectionPage","@id":"https://alvinjauhar.com/siap-trip/#halaman","url":"https://alvinjauhar.com/siap-trip/","name":"Koper Kabin dan Bagasi 18 sampai 28 inch | Siap Trip","inLanguage":"id-ID","isPartOf":{"@type":"WebSite","@id":"https://alvinjauhar.com/#situs"},"publisher":{"@id":"https://alvinjauhar.com/siap-trip/#toko"}}
+]}
+</script>
 <link rel="icon" type="image/png" sizes="512x512" href="logo-512.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -249,6 +257,7 @@
 </header>
 
 <main class="page" id="katalog">
+  <noscript><p style="padding:24px 0">Katalog koper ini butuh JavaScript. Aktifkan JavaScript di browser kamu, atau tanya langsung lewat <a href="https://wa.me/6285649817177?text=Halo%20Siap%20Trip%2C%20saya%20mau%20tanya%20soal%20koper.">WhatsApp</a>.</p></noscript>
   <section class="hero">
     <img src="banner.jpg" srcset="banner-768.jpg 768w, banner.jpg 1536w" sizes="(max-width: 600px) 100vw, 1392px" width="1536" height="504" alt="" fetchpriority="high">
     <img class="hero-alt" src="banner-2.jpg" srcset="banner-2-768.jpg 768w, banner-2.jpg 1536w" sizes="(max-width: 600px) 100vw, 1392px" width="1536" height="504" alt="" decoding="async">
@@ -302,6 +311,15 @@
       <li><span class="n">01</span><h3>Pilih koper</h3><p>Buka koper yang kamu suka, lalu pilih ukurannya.</p></li>
       <li><span class="n">02</span><h3>Klik pesan</h3><p>WhatsApp terbuka dengan pesan berisi kode dan ukuran koper. Tinggal kirim.</p></li>
       <li><span class="n">03</span><h3>Bayar setelah stok pasti</h3><p>Kami cek stok dulu. Setelah pasti ada, baru kamu transfer atau bayar tunai saat koper diserahkan.</p></li>
+    </ol>
+  </section>
+
+  <section class="how" id="ukuran">
+    <h2>Ukuran koper di Siap Trip</h2>
+    <ol class="steps">
+      <li><span class="n">18 &amp; 20 inch</span><h3>Koper kabin</h3><p>Koper kabin ukuran 18 dan 20 inch. Aturan bagasi kabin beda tiap maskapai, jadi cek aturan maskapai kamu sebelum terbang.</p></li>
+      <li><span class="n">24 &amp; 28 inch</span><h3>Koper bagasi</h3><p>Koper bagasi ukuran 24 dan 28 inch, untuk bagasi tercatat atau perjalanan yang lebih panjang.</p></li>
+      <li><span class="n">Harga &amp; pesan</span><h3>Harga mulai <span id="ukuranHarga">dari harga di katalog</span></h3><p>Pilih ukuran di katalog, lalu pesan lewat WhatsApp. Stok kami cek dulu, kamu bayar setelah stok pasti.</p></li>
     </ol>
   </section>
 </main>
@@ -423,6 +441,38 @@ async function loadData() {
   });
 }
 
+const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const jenisOf = p => categoryOf(p.minInch).replace(" &", " dan").toLowerCase().replace(/^koper/, "Koper");
+const ukuranTeks = p => { const u = p.sizes.map(s => s.inch); return u.length > 1 ? u.slice(0, -1).join(", ") + " dan " + u[u.length - 1] : String(u[0]); };
+const altOf = p => `${jenisOf(p)} ${ukuranTeks(p)} inch${p.warna ? " warna " + p.warna : ""}, kode ${p.kode}`;
+const SITE = "https://alvinjauhar.com/siap-trip/";
+function setMeta(sel, attr, val) { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); }
+function seoUpdate() {
+  const all = products.flatMap(p => p.sizes.map(s => s.harga));
+  if (!all.length) return;
+  const d = `Katalog koper kabin 18 dan 20 inch serta koper bagasi 24 dan 28 inch, mulai ${rupiah(Math.min(...all))}. Pilih ukuran, pesan lewat WhatsApp, bayar setelah stok pasti.`;
+  setMeta('meta[name="description"]', "content", d);
+  setMeta('meta[property="og:description"]', "content", d);
+  const h = $("ukuranHarga"); if (h) h.textContent = rupiah(Math.min(...all));
+  const avail = s => (s.status === "habis" || s.status === "po") ? "https://schema.org/PreOrder" : "https://schema.org/InStock";
+  const items = products.map((p, i) => {
+    const ada = p.sizes.filter(s => s.status !== "habis");
+    const pool = ada.length ? ada : p.sizes;
+    const lo = Math.min(...pool.map(s => s.harga)), hi = Math.max(...pool.map(s => s.harga));
+    const availability = pool.some(s => avail(s) === "https://schema.org/InStock") ? "https://schema.org/InStock" : "https://schema.org/PreOrder";
+    const url = `${SITE}#${p.kode}`;
+    const offer = lo === hi
+      ? { "@type": "Offer", url, price: lo, priceCurrency: "IDR", availability, seller: { "@id": SITE + "#toko" } }
+      : { "@type": "AggregateOffer", url, lowPrice: lo, highPrice: hi, priceCurrency: "IDR", offerCount: pool.length, availability, seller: { "@id": SITE + "#toko" } };
+    return { "@type": "ListItem", position: i + 1, item: {
+      "@type": "Product", name: `${jenisOf(p)} ${ukuranTeks(p)} inch${p.warna ? " " + p.warna : ""} (${p.kode})`,
+      sku: p.kode, url, image: p.fotos.map(f => new URL(f, SITE).href), offers: offer } };
+  });
+  let el = document.getElementById("ldProduk");
+  if (!el) { el = document.createElement("script"); el.type = "application/ld+json"; el.id = "ldProduk"; document.head.appendChild(el); }
+  el.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", "@id": SITE + "#daftar", name: "Katalog koper Siap Trip", numberOfItems: items.length, itemListElement: items });
+}
+
 function subOf(p) {
   const uk = p.sizes.map(s => s.inch).join(" · ") + " inch";
   return p.warna ? `${p.warna} · ${uk}` : uk;
@@ -528,7 +578,7 @@ function render() {
   $("count").textContent = `(${list.length})`;
   $("grid").innerHTML = list.length ? list.map(p => `
     <button class="card${p.status === "habis" ? " habis" : ""}" data-kode="${p.kode}" aria-label="${p.nama}, ${priceOf(p)}${tagOf(p) ? ", " + tagOf(p) : ""}">
-      <div class="card-img"><img src="${p.fotos[0]}" alt="${p.nama}" loading="lazy"></div>
+      <div class="card-img"><img src="${p.fotos[0]}" alt="${esc(altOf(p))}" loading="lazy"></div>
       <div class="card-body">
         ${cardTag(p)}
         <p class="card-title">${p.nama}</p>
@@ -592,7 +642,7 @@ async function findExtraPhotos(p) {
 }
 function showImg(i) {
   $("mainImg").src = current.fotos[i];
-  $("mainImg").alt = `${current.nama}, foto ${i + 1}`;
+  $("mainImg").alt = altOf(current) + (i ? `, foto ${i + 1}` : "");
   [...$("thumbs").children].forEach((b, j) => b.setAttribute("aria-current", j === i));
 }
 function updateOrder() {
@@ -652,6 +702,7 @@ $("waTop").href = generalWa;
     products = await loadData();
     const kabin = products.flatMap(p => p.sizes).filter(s => s.inch === 18 || s.inch === 20).map(s => s.harga);
     if (kabin.length) $("heroTitle").textContent = `Koper kabin mulai ${rupiah(Math.min(...kabin))}.`;
+    seoUpdate();
     buildFilters();
     render();
     openFromHash();
