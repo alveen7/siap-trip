@@ -63,7 +63,10 @@
   .page { max-width: 1440px; margin: 0 auto; padding: 0 24px; }
   /* Banner */
   .hero { position: relative; margin-top: 20px; border-radius: 8px; overflow: hidden; background: #f5f5f7; }
-  .hero img { display: block; width: 100%; height: 280px; object-fit: cover; object-position: right 12%; }
+  .hero img { display: block; width: 100%; height: 280px; object-fit: cover; object-position: right 12%; transition: opacity .8s ease; }
+.hero img.hero-alt { position: absolute; top: 0; left: 0; opacity: 0; object-position: right 0%; }
+.hero.alt img:first-child { opacity: 0; }
+.hero.alt img.hero-alt { opacity: 1; }
   .hero-text { position: absolute; inset: 0 auto 0 0; width: 52%; display: flex; flex-direction: column; justify-content: center; padding: 0 40px; background: linear-gradient(90deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.8) 60%, rgba(255,255,255,0) 100%); }
   .hero-text h2 { margin: 0 0 8px; font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; max-width: 14em; }
   .hero-text p { margin: 0; font-size: 16px; color: var(--ink-2); }
@@ -206,6 +209,7 @@
     .top-in, .page { padding-left: 16px; padding-right: 16px; }
     .hero { margin-top: 12px; overflow: visible; background: none; }
     .hero img { height: 180px; border-radius: 8px; object-position: 75% center; }
+  .hero img.hero-alt { object-position: 75% center; }
     .hero-text { position: static; width: auto; padding: 14px 0 0; background: none; }
     .hero-text h2 { font-size: 24px; max-width: none; margin-bottom: 6px; }
     .hero-text p { font-size: 15px; }
@@ -247,6 +251,7 @@
 <main class="page" id="katalog">
   <section class="hero">
     <img src="banner.jpg" srcset="banner-768.jpg 768w, banner.jpg 1536w" sizes="(max-width: 600px) 100vw, 1392px" width="1536" height="504" alt="" fetchpriority="high">
+    <img class="hero-alt" src="banner-2.jpg" srcset="banner-2-768.jpg 768w, banner-2.jpg 1536w" sizes="(max-width: 600px) 100vw, 1392px" width="1536" height="504" alt="" decoding="async">
     <div class="hero-text">
       <h2 id="heroTitle">Koper kabin untuk trip berikutnya.</h2>
       <p>Pilih ukuran, chat WhatsApp, bayar setelah stok pasti.</p>
@@ -657,6 +662,17 @@ $("waTop").href = generalWa;
     $("grid").innerHTML = `<div class="status"><b>Daftar koper gagal dimuat</b>${why}</div>`;
     $("count").textContent = "";
   }
+})();
+
+// Banner: rotasi dua foto tiap 6 detik (mati kalau reduced-motion, jeda saat tab tersembunyi)
+(function () {
+  const hero = document.querySelector(".hero");
+  if (!hero || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let t = null;
+  const start = () => { if (!t) t = setInterval(() => hero.classList.toggle("alt"), 6000); };
+  const stop = () => { clearInterval(t); t = null; };
+  document.addEventListener("visibilitychange", () => document.visibilityState === "visible" ? start() : stop());
+  if (document.visibilityState === "visible") start();
 })();
 </script>
 </body>
