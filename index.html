@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Siap Trip · Koper Travel</title>
 <meta name="description" content="Katalog koper travel Siap Trip. Pilih koper, lalu pesan lewat WhatsApp.">
+<meta property="og:title" content="Siap Trip · Koper Travel">
+<meta property="og:description" content="Katalog koper travel Siap Trip. Pilih koper, lalu pesan lewat WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alvinjauhar.com/siap-trip/">
+<meta property="og:image" content="https://alvinjauhar.com/siap-trip/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     --ink: #111111;
@@ -143,8 +151,20 @@
   /* Filter mobile */
   .sheet-actions { display: none; }
 
-  /* WA mengambang */
-  .fab { position: fixed; right: 16px; bottom: 16px; z-index: 30; display: none; align-items: center; gap: 8px; background: var(--ink); color: #fff; text-decoration: none; border-radius: var(--radius-pill); padding: 14px 18px; font-weight: 500; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+  /* Cara pesan singkat, chip ukuran, lipat warna */
+  .order-hint { margin: 4px 0 8px; font-size: 14px; color: var(--ink-2); }
+  .order-hint a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+  .chips { display: flex; gap: 8px; margin: 0 0 20px; padding: 2px; overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: var(--radius-pill); font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+  .chip:hover { border-color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .fold-btn { background: none; border: 0; padding: 10px 0; min-height: 44px; font-size: 15px; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+  .check.fold-hidden { display: none; }
+  .foot-brand { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .foot-brand a { color: #fff; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+  .foot-brand a:hover img { opacity: .8; }
+  .foot-brand img { height: 17px; width: auto; }
 
   @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 960px) {
@@ -162,13 +182,14 @@
     .main-img { border-radius: 0; }
     .info { padding: 24px 20px 32px; }
     .steps { grid-template-columns: 1fr; }
-    .fab { display: inline-flex; }
     .btn-wa-top span { display: none; }
   }
   @media (min-width: 961px) { .sheet-title { display: none; } }
   @media (max-width: 600px) {
     .top-in, .page { padding-left: 16px; padding-right: 16px; }
-    .head-row { flex-wrap: wrap; padding: 16px 0 12px; }
+    .head-row { position: static; flex-wrap: wrap; padding: 16px 0 12px; }
+    .tool-btn, .sort select { min-height: 44px; }
+    .tool-btn { padding: 4px 8px 4px 0; }
     .head-row h1 { font-size: 20px; }
     .tools { width: 100%; justify-content: space-between; }
     .grid { gap: 24px 8px; }
@@ -204,7 +225,10 @@
 
 <main class="page" id="katalog">
   <div class="head-row">
-    <h1>Koper Travel <span id="count"></span></h1>
+    <div>
+      <h1>Koper Travel <span id="count"></span></h1>
+      <p class="order-hint">Pilih koper, chat WhatsApp, bayar setelah stok pasti. <a href="#cara-pesan">Cara pesan</a></p>
+    </div>
     <div class="tools">
       <button class="tool-btn" id="toggleFilter" aria-expanded="true" aria-controls="filters"><span id="toggleLabel">Sembunyikan filter</span><svg class="icon"><use href="#i-filter"/></svg></button>
       <label class="sort">Urutkan:
@@ -215,6 +239,12 @@
         </select>
       </label>
     </div>
+  </div>
+
+  <div class="chips" id="chips" role="group" aria-label="Pintasan ukuran">
+    <button type="button" class="chip" data-chip="all" aria-pressed="false">Semua</button>
+    <button type="button" class="chip" data-chip="kabin" aria-pressed="false">Kabin (18 &amp; 20 inch)</button>
+    <button type="button" class="chip" data-chip="bagasi" aria-pressed="false">Bagasi (24 &amp; 28 inch)</button>
   </div>
 
   <div class="layout" id="layout">
@@ -248,10 +278,9 @@
   <div class="foot-in">
     <strong>Siap Trip</strong>
     <p>Koper travel. Pemesanan lewat WhatsApp.</p>
+    <p class="foot-brand">Siap Trip oleh <a href="https://alvinjauhar.com"><img src="wordmark.png" alt="Alvin Jauhar"></a></p>
   </div>
 </footer>
-
-<a class="fab" id="waFab" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>Chat</a>
 
 <dialog id="detail" aria-labelledby="dTitle">
   <button class="dlg-close" id="closeDetail" aria-label="Tutup"><svg class="icon"><use href="#i-close"/></svg></button>
@@ -396,6 +425,7 @@ function buildFilters() {
   if (brands.length) html += group("Merek", "brands", brands.map(b => ({ value: b, label: b, n: count(p => p.merek === b) })));
   if (colors.length) html += group("Warna", "colors", colors.map(c => ({ value: c, label: c, n: count(p => p.warna === c) })));
   $("filterGroups").innerHTML = html;
+  setupColorFold(colors.length);
 
   $("filterGroups").addEventListener("change", e => {
     const el = e.target; if (!el.dataset.key) return;
@@ -405,6 +435,45 @@ function buildFilters() {
     render();
   });
 }
+
+/* Warna: tampil 6 dulu, sisanya dilipat. Warna yang dicentang selalu tampil. */
+const WARNA_AWAL = 6;
+let warnaTerbuka = false, foldApply = () => {};
+function setupColorFold(total) {
+  if (total <= WARNA_AWAL) return;
+  const grp = document.querySelector('#filterGroups input[data-key="colors"]').closest(".fgroup");
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "fold-btn";
+  btn.setAttribute("aria-expanded", "false");
+  grp.appendChild(btn);
+  const apply = () => {
+    grp.querySelectorAll(".check").forEach((l, i) => l.classList.toggle("fold-hidden", !warnaTerbuka && i >= WARNA_AWAL && !l.querySelector("input").checked));
+    btn.textContent = warnaTerbuka ? "Sembunyikan" : `Lihat semua warna (${total})`;
+    btn.setAttribute("aria-expanded", String(warnaTerbuka));
+  };
+  btn.addEventListener("click", () => { warnaTerbuka = !warnaTerbuka; apply(); });
+  $("filterGroups").addEventListener("change", apply);
+  foldApply = apply;
+  apply();
+}
+
+/* Chip ukuran: pintasan untuk checkbox Ukuran, bukan state kedua */
+const CHIP_SIZES = { all: [], kabin: [18, 20], bagasi: [24, 28] };
+function syncChips() {
+  const cur = [...state.sizes].sort((a, b) => a - b).join();
+  document.querySelectorAll("#chips .chip").forEach(c =>
+    c.setAttribute("aria-pressed", String(cur === CHIP_SIZES[c.dataset.chip].join())));
+}
+$("chips").addEventListener("click", e => {
+  const c = e.target.closest(".chip"); if (!c) return;
+  const want = CHIP_SIZES[c.dataset.chip];
+  state.sizes.clear();
+  document.querySelectorAll('#filterGroups input[data-key="sizes"]').forEach(i => {
+    i.checked = want.includes(Number(i.value));
+    if (i.checked) state.sizes.add(Number(i.value));
+  });
+  render();
+});
 
 function matches(p) {
   const sizes = p.sizes.filter(s =>
@@ -423,6 +492,7 @@ function render() {
   else list.sort((a, b) => a.minInch - b.minInch || a.min - b.min || a.kode.localeCompare(b.kode));
   list.sort((a, b) => (a.status === "habis") - (b.status === "habis"));  // yang habis selalu di bawah
 
+  syncChips();
   $("count").textContent = `(${list.length})`;
   $("grid").innerHTML = list.length ? list.map(p => `
     <button class="card${p.status === "habis" ? " habis" : ""}" data-kode="${p.kode}" aria-label="${p.nama}, ${priceOf(p)}${tagOf(p) ? ", " + tagOf(p) : ""}">
@@ -536,13 +606,13 @@ $("applySheet").addEventListener("click", closeSheet);
 $("resetFilter").addEventListener("click", () => {
   ["sizes", "prices", "brands", "colors"].forEach(k => state[k].clear());
   document.querySelectorAll("#filterGroups input").forEach(i => i.checked = false);
-  render();
+  foldApply(); render();
 });
 function syncToggleLabel() { if (mobile()) $("toggleLabel").textContent = "Filter"; else $("toggleLabel").textContent = $("layout").classList.contains("no-filter") ? "Tampilkan filter" : "Sembunyikan filter"; }
 addEventListener("resize", syncToggleLabel); syncToggleLabel();
 
 const generalWa = waLink("Halo Siap Trip, saya mau tanya soal koper.");
-$("waTop").href = generalWa; $("waFab").href = generalWa;
+$("waTop").href = generalWa;
 
 (async () => {
   try {
