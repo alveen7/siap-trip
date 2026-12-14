@@ -1,80 +1,80 @@
-FOTO,KODE,UKURAN,HARGA,STATUS,WARNA
-,K01,18 inch,220000,,Pink
-,K02,18 inch,220000,,Navy Blue
-,K03,18 inch,220000,,Black
-,K04,18 inch,220000,,Tosca
-,K05,18 inch,220000,,Silver
-,K06,20 inch,225000,Habis,Rose Gold
-,,24 inch,250000,Ready,
-,K07,20 inch,225000,,Black
-,,24 inch,250000,,
-,K08,20 inch,225000,,Abu
-,,24 inch,250000,,
-,K09,20 inch,240000,Habis,Rose Gold
-,,24 inch,275000,Habis,
-,K10,20 inch,225000,,
-,,24 inch,250000,,
-,K11,20 inch,225000,Habis,Rose Gold
-,,24 inch,250000,Ready,
-,K12,20 inch,225000,,Merah
-,,24 inch,250000,,
-,K13,20 inch,225000,Habis,Silver
-,,24 inch,250000,Ready,
-,K14,20 inch,240000,Habis,Light Green
-,,24 inch,275000,Habis,
-,K15,20 inch,240000,Habis,Hijau
-,,24 inch,275000,Ready,
-,K16,20 inch,440000,Habis,Rose Gold
-,,24 inch,565000,Habis,
-,,28 inch,690000,Ready,
-,K17,20 inch,440000,,Abu
-,,24 inch,565000,,
-,,28 inch,690000,,
-,K18,20 inch,225000,Habis,Rose Gold
-,,24 inch,250000,Habis,
-,K19,20 inch,240000,,Rose Gold
-,,24 inch,275000,,
-,K20,20 inch,240000,,Abu
-,,24 inch,275000,,
-,K21,20 inch,240000,Habis,Merah
-,,24 inch,275000,Habis,
-,K22,20 inch,240000,Habis,Rose Gold
-,,24 inch,275000,Habis,
-,K26,20 inch,240000,Habis,Navy Blue
-,,24 inch,275000,Habis,
-,K27,20 inch,240000,Habis,Light Green
-,,24 inch,275000,Habis,
-,K28,20 inch,240000,Habis,Hijau Tua
-,,24 inch,275000,Habis,
-,K29,20 inch,240000,Habis,Peach
-,,24 inch,275000,Habis,
-,K30,20 inch,355000,Habis,Rose Gold
-,,24 inch,415000,,
-,K31,20 inch,355000,,Silver
-,,24 inch,415000,,
-,K32,20 inch,355000,,Hijau Tua
-,,24 inch,415000,,
-,K33,24 inch,250000,,Powder Blue
-,K34,24 inch,250000,,Navy Blue
-,K35,24 inch,250000,,Powder Blue
-,K36,24 inch,295000,,Silver
-,K37,20 inch,225000,,
-,,24 inch,260000,,
-,K38,24 inch,250000,,
-,K39,24 inch,250000,,Hijau
-,K40,24 inch,250000,,Wine Red
-,K41,20 inch,225000,,Black
-,,24 inch,260000,,
-,K42,20 inch,240000,,Blue
-,,24 inch,250000,,
-,K43,24 inch,295000,,Pink
-,K44,24 inch,565000,,Peach
-,K45,24 inch,565000,,Green Tea
-,K46,24 inch,565000,,Abu
-,K47,24 inch,565000,,Hijau Tua
-,K48,20 inch,225000,,Pink
-,,24 inch,250000,,
-,K49,20 inch,225000,,Merah
-,,24 inch,250000,,
-,K50,20 inch,240000,,Rose Gold
-,,24 inch,250000,,
+FOTO,KODE,UKURAN,HARGA,STATUS,WARNA,SERI
+,K01,18 inch,220000,,Pink,Polo Sonic
+,K02,18 inch,220000,,Navy Blue,Polo Sonic
+,K03,18 inch,220000,,Black,Polo Sonic
+,K04,18 inch,220000,,Tosca,Polo Sonic
+,K05,18 inch,220000,,Silver,Polo Sonic
+,K06,20 inch,225000,Habis,Rose Gold,
+,,24 inch,250000,Ready,,
+,K07,20 inch,225000,,Black,
+,,24 inch,250000,,,
+,K08,20 inch,225000,,Abu,
+,,24 inch,250000,,,
+,K09,20 inch,240000,Habis,Rose Gold,
+,,24 inch,275000,Habis,,
+,K10,20 inch,225000,,,
+,,24 inch,250000,,,
+,K11,20 inch,225000,Habis,Rose Gold,
+,,24 inch,250000,Ready,,
+,K12,20 inch,225000,,Merah,
+,,24 inch,250000,,,
+,K13,20 inch,225000,Habis,Silver,
+,,24 inch,250000,Ready,,
+,K14,20 inch,240000,Habis,Light Green,
+,,24 inch,275000,Habis,,
+,K15,20 inch,240000,Habis,Hijau,
+,,24 inch,275000,Ready,,
+,K16,20 inch,440000,Habis,Rose Gold,
+,,24 inch,565000,Habis,,
+,,28 inch,690000,Ready,,
+,K17,20 inch,440000,,Abu,
+,,24 inch,565000,,,
+,,28 inch,690000,,,
+,K18,20 inch,225000,Habis,Rose Gold,
+,,24 inch,250000,Habis,,
+,K19,20 inch,240000,,Rose Gold,
+,,24 inch,275000,,,
+,K20,20 inch,240000,,Abu,
+,,24 inch,275000,,,
+,K21,20 inch,240000,Habis,Merah,
+,,24 inch,275000,Habis,,
+,K22,20 inch,240000,Habis,Rose Gold,
+,,24 inch,275000,Habis,,
+,K26,20 inch,240000,Habis,Navy Blue,
+,,24 inch,275000,Habis,,
+,K27,20 inch,240000,Habis,Light Green,
+,,24 inch,275000,Habis,,
+,K28,20 inch,240000,Habis,Hijau Tua,
+,,24 inch,275000,Habis,,
+,K29,20 inch,240000,Habis,Peach,
+,,24 inch,275000,Habis,,
+,K30,20 inch,355000,Habis,Rose Gold,
+,,24 inch,415000,,,
+,K31,20 inch,355000,,Silver,
+,,24 inch,415000,,,
+,K32,20 inch,355000,,Hijau Tua,
+,,24 inch,415000,,,
+,K33,24 inch,250000,,Powder Blue,
+,K34,24 inch,250000,,Navy Blue,
+,K35,24 inch,250000,,Powder Blue,
+,K36,24 inch,295000,,Silver,
+,K37,20 inch,225000,,,
+,,24 inch,260000,,,
+,K38,24 inch,250000,,,
+,K39,24 inch,250000,,Hijau,
+,K40,24 inch,250000,,Wine Red,
+,K41,20 inch,225000,,Black,
+,,24 inch,260000,,,
+,K42,20 inch,240000,,Blue,
+,,24 inch,250000,,,
+,K43,24 inch,295000,,Pink,
+,K44,24 inch,565000,,Peach,
+,K45,24 inch,565000,,Green Tea,
+,K46,24 inch,565000,,Abu,
+,K47,24 inch,565000,,Hijau Tua,
+,K48,20 inch,225000,,Pink,
+,,24 inch,250000,,,
+,K49,20 inch,225000,,Merah,
+,,24 inch,250000,,,
+,K50,20 inch,240000,,Rose Gold,
+,,24 inch,250000,,,
