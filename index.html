@@ -629,7 +629,7 @@ function openDetail(kode) {
   $("dFacts").innerHTML = facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
 
   updateOrder();
-  if (location.hash !== "#" + kode) history.replaceState(null, "", "#" + kode);
+  if (location.hash.toUpperCase() !== "#" + kode) history.pushState({ detail: true }, "", "#" + kode);
   if (!$("detail").open) $("detail").showModal();
 }
 /* Link langsung: alvinjauhar.com/siap-trip/#K41 membuka detail K41 */
@@ -683,10 +683,12 @@ $("grid").addEventListener("click", e => { const c = e.target.closest(".card"); 
 $("thumbs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showImg(Number(b.dataset.i)); });
 $("dSizes").addEventListener("click", e => { const b = e.target.closest(".size"); if (b) { chosen = current.sizes[Number(b.dataset.i)]; updateOrder(); } });
 function clearKodeHash() { if (/^#K\d+$/i.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); }
-function closeDetail() { $("detail").close(); clearKodeHash(); }
+function closeDetail() { $("detail").close(); }
 $("closeDetail").addEventListener("click", closeDetail);
 $("detail").addEventListener("click", e => { if (e.target === $("detail")) closeDetail(); });
-$("detail").addEventListener("close", clearKodeHash);
+// Detail punya langkah riwayat sendiri supaya tombol Kembali menutup detail, bukan keluar dari toko.
+$("detail").addEventListener("close", () => history.state?.detail ? history.back() : clearKodeHash());
+addEventListener("popstate", () => { if ($("detail").open && !products.some(p => "#" + p.kode === location.hash.toUpperCase())) closeDetail(); });
 addEventListener("hashchange", openFromHash);
 $("sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
 
